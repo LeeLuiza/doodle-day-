@@ -13,10 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.leeluiza.common.TestTags
 import com.leeluiza.core.ui.components.ColorPalette
 import com.leeluiza.core.ui.components.DrawingActionsRow
 import com.leeluiza.core.ui.components.DrawingCanvas
@@ -50,12 +52,16 @@ fun DayBoardScreen(
     }
 
     Scaffold(
+        modifier = Modifier.testTag(TestTags.DAY_BOARD_SCREEN),
         snackbarHost = { SnackbarHost(snackBarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.day_title, uiState.day)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.testTag(TestTags.BACK_BUTTON)
+                    ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },

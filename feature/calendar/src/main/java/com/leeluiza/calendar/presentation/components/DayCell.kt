@@ -26,10 +26,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.leeluiza.common.TestTags
 
 @Composable
 fun DayCell(
@@ -68,6 +70,7 @@ fun DayCell(
             .scale(scale)
             .clip(RoundedCornerShape(8.dp))
             .background(animatedBgColor)
+            .testTag("${TestTags.DAY_CELL_PREFIX}$day")
             .then(
                 if (isToday) {
                     Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))

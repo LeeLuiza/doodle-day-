@@ -29,7 +29,6 @@ class GetDayDrawingsUseCaseTest {
             isEraser = false
         )
     )
-    val errorMessage = "Ошибка загрузки рисунка"
 
     @Test
     fun `should return Success flow with strokes`() = runTest {

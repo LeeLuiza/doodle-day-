@@ -11,9 +11,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.leeluiza.common.TestTags
 import com.leeluiza.domain.model.BoardSticker
 import com.leeluiza.domain.model.Task
 import com.leeluiza.core.ui.components.ColorPalette
@@ -58,6 +60,7 @@ fun EventDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
+                    modifier = Modifier.testTag(TestTags.EVENT_TITLE_INPUT),
                     value = time,
                     onValueChange = { time = it },
                     label = { Text(stringResource(R.string.time_hint)) }
@@ -77,7 +80,8 @@ fun EventDialog(
         confirmButton = {
             Button(
                 onClick = { onConfirm(time, title, note) },
-                enabled = title.isNotBlank()
+                enabled = title.isNotBlank(),
+                modifier = Modifier.testTag(TestTags.EVENT_SAVE_BTN)
             ) {
                 Text(
                     text = if (existingTask == null) stringResource(R.string.add)

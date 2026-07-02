@@ -6,8 +6,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.leeluiza.calendar.presentation.model.CalendarUiState
+import com.leeluiza.common.TestTags
 import com.leeluiza.core.ui.components.DrawingCanvas
 import com.leeluiza.domain.model.StrokePoint
 import java.util.Calendar
@@ -27,7 +29,7 @@ fun CalendarGrid(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(7),
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().testTag(TestTags.CALENDAR_GRID),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             userScrollEnabled = !uiState.isDrawingMode

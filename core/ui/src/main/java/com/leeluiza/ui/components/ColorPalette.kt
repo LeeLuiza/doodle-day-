@@ -22,7 +22,9 @@ fun ColorPalette(
     onColorSelected: (Color) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val colors = listOf(Color.Black, Color.Red, Color.Blue, Color.Green, Color(0xFFFFA000), Color.Magenta, Color.Cyan)
+    val colors = listOf(
+        Color.Black, Color.Red, Color.Blue, Color.Green, Color(0xFFFFA000), Color.Magenta, Color.Cyan
+    )
 
     Row(
         modifier = modifier

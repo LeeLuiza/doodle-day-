@@ -9,4 +9,6 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     id("com.google.gms.google-services") version "4.4.0" apply false
     id("com.google.firebase.crashlytics") version "2.9.9" apply false
+    alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.baselineprofile) apply false
 }

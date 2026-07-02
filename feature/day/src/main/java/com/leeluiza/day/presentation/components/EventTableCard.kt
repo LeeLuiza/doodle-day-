@@ -16,11 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.leeluiza.common.TestTags
 import com.leeluiza.core.ui.util.TimeUtils
 import com.leeluiza.domain.model.Task
 
@@ -44,7 +46,10 @@ fun EventTableCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(stringResource(R.string.plan_for_day), fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                IconButton(onClick = onAddClick, modifier = Modifier.size(32.dp)) {
+                IconButton(
+                    onClick = onAddClick,
+                    modifier = Modifier.size(32.dp).testTag(TestTags.ADD_EVENT_BTN)
+                ) {
                     Icon(
                         Icons.Default.Add,
                         contentDescription = stringResource(R.string.add),
